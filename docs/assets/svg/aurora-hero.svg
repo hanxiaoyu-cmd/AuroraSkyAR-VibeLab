@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" fill="none">
+  <defs>
+    <style>
+      .title-zh {
+        font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+      }
+      .title-en {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-weight: 300;
+        letter-spacing: 0.52em;
+      }
+      .tagline {
+        font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+      }
+      .badge-text {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+      }
+      @keyframes curtainDriftA {
+        0%, 100% { transform: translate(0px, 0px) scaleY(1); opacity: 0.78; }
+        50% { transform: translate(22px, -8px) scaleY(1.06); opacity: 0.96; }
+      }
+      @keyframes curtainDriftB {
+        0%, 100% { transform: translate(0px, 0px) scaleX(1); opacity: 0.65; }
+        50% { transform: translate(-26px, 6px) scaleX(1.04); opacity: 0.88; }
+      }
+      @keyframes curtainDriftC {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.55; }
+        50% { transform: translate(16px, -10px); opacity: 0.82; }
+      }
+      @keyframes starPulse {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+      @keyframes starPulseSlow {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 0.25; }
+      }
+      .aurora-a { animation: curtainDriftA 11s ease-in-out infinite; transform-origin: 640px 210px; }
+      .aurora-b { animation: curtainDriftB 14s ease-in-out infinite; transform-origin: 640px 180px; }
+      .aurora-c { animation: curtainDriftC 9s ease-in-out infinite; transform-origin: 640px 240px; }
+      .star-fast { animation: starPulse 4.2s ease-in-out infinite; }
+      .star-slow { animation: starPulseSlow 6.8s ease-in-out infinite; }
+    </style>
+
+    <linearGradient id="skyBg" x1="0" y1="0" x2="1280" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#020510" />
+      <stop offset="48%" stop-color="#071329" />
+      <stop offset="100%" stop-color="#040A1A" />
+    </linearGradient>
+
+    <radialGradient id="nebulaGlow" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#143D59" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#1E1445" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#020510" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="milkyWay" x1="120" y1="360" x2="1160" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1AE0FF" stop-opacity="0" />
+      <stop offset="32%" stop-color="#3E68FF" stop-opacity="0.08" />
+      <stop offset="52%" stop-color="#AD47FF" stop-opacity="0.11" />
+      <stop offset="74%" stop-color="#1CFF8A" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#040A1A" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="curtainEmerald" x1="0%" y1="100%" x2="15%" y2="0%">
+      <stop offset="0%" stop-color="#FF29A3" stop-opacity="0.72" />
+      <stop offset="22%" stop-color="#1CFF8A" stop-opacity="0.88" />
+      <stop offset="64%" stop-color="#1AE0FF" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#1A5CF5" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="curtainViolet" x1="10%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#FF1F75" stop-opacity="0.52" />
+      <stop offset="35%" stop-color="#9D4EDD" stop-opacity="0.75" />
+      <stop offset="75%" stop-color="#1AE0FF" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#2E29E0" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="curtainCyan" x1="0%" y1="100%" x2="20%" y2="0%">
+      <stop offset="0%" stop-color="#1CFF8A" stop-opacity="0.65" />
+      <stop offset="48%" stop-color="#1AE0FF" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#732EFF" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="rayRibbons" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1CFF8A" stop-opacity="0" />
+      <stop offset="15%" stop-color="#1CFF8A" stop-opacity="0.22" />
+      <stop offset="22%" stop-color="#1AE0FF" stop-opacity="0.06" />
+      <stop offset="38%" stop-color="#1CFF8A" stop-opacity="0.28" />
+      <stop offset="46%" stop-color="#FF29A3" stop-opacity="0.16" />
+      <stop offset="62%" stop-color="#1AE0FF" stop-opacity="0.30" />
+      <stop offset="74%" stop-color="#AD47FF" stop-opacity="0.22" />
+      <stop offset="88%" stop-color="#1CFF8A" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#1A5CF5" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="fjordBack" x1="0" y1="300" x2="0" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1933" />
+      <stop offset="100%" stop-color="#030712" />
+    </linearGradient>
+
+    <linearGradient id="fjordFront" x1="0" y1="335" x2="0" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060D1E" />
+      <stop offset="100%" stop-color="#02040B" />
+    </linearGradient>
+
+    <linearGradient id="horizonSheen" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1AE0FF" stop-opacity="0" />
+      <stop offset="28%" stop-color="#1CFF8A" stop-opacity="0.55" />
+      <stop offset="52%" stop-color="#1AE0FF" stop-opacity="0.7" />
+      <stop offset="78%" stop-color="#AD47FF" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#FF29A3" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="pillStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1CFF8A" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#1AE0FF" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#AD47FF" stop-opacity="0.55" />
+    </linearGradient>
+
+    <linearGradient id="titleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8FFF8" />
+      <stop offset="48%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#D8EEFF" />
+    </linearGradient>
+
+    <filter id="blurSoft" x="-15%" y="-25%" width="130%" height="150%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+    <filter id="blurWide" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="28" />
+    </filter>
+    <filter id="textGlow" x="-15%" y="-35%" width="130%" height="170%">
+      <feGaussianBlur stdDeviation="8" result="glow" />
+      <feColorMatrix in="glow" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.94  0 0 0 0 0.78  0 0 0 0.55 0" result="tintedGlow" />
+      <feMerge>
+        <feMergeNode in="tintedGlow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="heroFrame">
+      <rect width="1280" height="420" rx="20" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#heroFrame)">
+    <!-- Deep Polar Night Sky -->
+    <rect width="1280" height="420" fill="url(#skyBg)" />
+    <rect width="1280" height="420" fill="url(#nebulaGlow)" />
+
+    <!-- Milky Way Diagonal Dust Haze -->
+    <polygon points="0,330 980,0 1280,0 1280,115 320,420 0,420" fill="url(#milkyWay)" filter="url(#blurWide)" />
+
+    <!-- Polar Starfield -->
+    <g fill="#E9F4FF">
+      <circle cx="84" cy="54" r="1.2" opacity="0.7" />
+      <circle cx="152" cy="96" r="1.6" class="star-fast" />
+      <circle cx="218" cy="44" r="1.0" opacity="0.55" />
+      <circle cx="286" cy="128" r="1.4" class="star-slow" />
+      <circle cx="344" cy="66" r="1.1" opacity="0.6" />
+      <circle cx="412" cy="36" r="1.7" class="star-fast" />
+      <circle cx="478" cy="108" r="1.0" opacity="0.5" />
+      <circle cx="536" cy="52" r="1.3" class="star-slow" />
+      <circle cx="614" cy="32" r="1.1" opacity="0.65" />
+      <circle cx="712" cy="48" r="1.5" class="star-fast" />
+      <circle cx="784" cy="92" r="1.0" opacity="0.55" />
+      <circle cx="842" cy="42" r="1.4" class="star-slow" />
+      <circle cx="916" cy="76" r="1.8" class="star-fast" />
+      <circle cx="988" cy="38" r="1.1" opacity="0.6" />
+      <circle cx="1064" cy="104" r="1.5" class="star-slow" />
+      <circle cx="1138" cy="54" r="1.2" opacity="0.72" />
+      <circle cx="1208" cy="88" r="1.6" class="star-fast" />
+      <circle cx="118" cy="210" r="1.1" opacity="0.45" />
+      <circle cx="246" cy="254" r="1.3" class="star-slow" />
+      <circle cx="1042" cy="236" r="1.2" class="star-fast" />
+      <circle cx="1178" cy="198" r="1.4" opacity="0.6" />
+    </g>
+
+    <!-- Diamond North Stars -->
+    <g fill="#FFFFFF">
+      <path d="M196 64 L198 71 L205 73 L198 75 L196 82 L194 75 L187 73 L194 71 Z" class="star-fast" />
+      <path d="M1086 58 L1088.5 66.5 L1097 69 L1088.5 71.5 L1086 80 L1083.5 71.5 L1075 69 L1083.5 66.5 Z" class="star-slow" />
+      <path d="M860 112 L861.5 117 L866.5 118.5 L861.5 120 L860 125 L858.5 120 L853.5 118.5 L858.5 117 Z" class="star-fast" />
+    </g>
+
+    <!-- Volumetric Aurora Curtain Layers -->
+    <g class="aurora-b" filter="url(#blurWide)">
+      <path d="M-60,295 C140,210 290,125 495,180 C680,230 820,95 1030,135 C1150,158 1245,215 1340,185 L1340,35 C1180,55 1040,18 870,58 C670,104 510,32 320,76 C140,118 -10,160 -60,205 Z" fill="url(#curtainViolet)" />
+    </g>
+
+    <g class="aurora-a" filter="url(#blurSoft)">
+      <path d="M-50,315 C110,275 230,185 410,222 C595,260 725,148 925,190 C1085,224 1190,165 1330,145 L1330,28 C1170,68 1035,88 860,68 C675,46 530,115 350,96 C195,78 75,152 -50,212 Z" fill="url(#curtainEmerald)" />
+    </g>
+
+    <g class="aurora-c" filter="url(#blurSoft)">
+      <path d="M60,330 C250,290 420,235 615,256 C800,276 960,210 1185,246 L1240,138 C1025,112 835,172 645,148 C440,122 250,186 85,226 Z" fill="url(#curtainCyan)" />
+    </g>
+
+    <!-- Vertical Filament Ray Texture Overlay -->
+    <g opacity="0.58" filter="url(#blurSoft)">
+      <rect x="70" y="55" width="1140" height="230" fill="url(#rayRibbons)" />
+    </g>
+
+    <!-- Subtle Vignette to Ensure Crisp Typography -->
+    <radialGradient id="centerReadability" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#030816" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#030816" stop-opacity="0" />
+    </radialGradient>
+    <ellipse cx="640" cy="205" rx="460" ry="135" fill="url(#centerReadability)" />
+
+    <!-- Nordic Fjord Silhouettes -->
+    <path d="M0,374 L95,352 L195,365 L312,334 L428,360 L545,342 L670,366 L798,332 L925,358 L1048,328 L1168,354 L1280,338 L1280,420 L0,420 Z" fill="url(#fjordBack)" />
+    <path d="M0,374 L95,352 L195,365 L312,334 L428,360 L545,342 L670,366 L798,332 L925,358 L1048,328 L1168,354 L1280,338" stroke="url(#horizonSheen)" stroke-width="1.5" opacity="0.6" />
+    <path d="M0,392 L140,376 L265,388 L390,368 L515,389 L642,374 L760,391 L892,370 L1020,388 L1145,372 L1280,386 L1280,420 L0,420 Z" fill="url(#fjordFront)" />
+
+    <!-- Top Frosted Badge -->
+    <g transform="translate(415, 72)">
+      <rect x="0" y="0" width="450" height="30" rx="15" fill="#071226" fill-opacity="0.72" stroke="url(#pillStroke)" stroke-width="1.1" />
+      <circle cx="24" cy="15" r="3.5" fill="#1CFF8A" />
+      <text x="234" y="19.5" text-anchor="middle" font-size="11.5" fill="#C9F5EC" class="badge-text">PICO MR · UNITY 6 · VOLUMETRIC AURORA · v0.7</text>
+    </g>
+
+    <!-- Main Mystical Title -->
+    <text x="640" y="186" text-anchor="middle" font-size="56" fill="url(#titleGradient)" filter="url(#textGlow)" class="title-zh">极 光 之 境</text>
+    <text x="640" y="228" text-anchor="middle" font-size="18" fill="#8CEAD8" opacity="0.92" class="title-en">AURORASKY AR</text>
+
+    <!-- Delicate Separator Line -->
+    <line x1="470" y1="252" x2="810" y2="252" stroke="url(#horizonSheen)" stroke-width="1" opacity="0.65" />
+
+    <!-- Poetic Tagline -->
+    <text x="640" y="286" text-anchor="middle" font-size="15" fill="#CFE3FA" opacity="0.9" class="tagline">仰望苍穹，以光为幕 · 于现实天际唤醒流动的北极星河</text>
+
+    <!-- Subtle Glass Outer Border -->
+    <rect x="0.75" y="0.75" width="1278.5" height="418.5" rx="19.25" stroke="url(#pillStroke)" stroke-width="1.2" stroke-opacity="0.38" />
+  </g>
+</svg>

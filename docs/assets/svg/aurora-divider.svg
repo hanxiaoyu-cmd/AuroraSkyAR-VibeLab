@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="36" viewBox="0 0 1200 36" fill="none">
+  <defs>
+    <style>
+      @keyframes starBreathe {
+        0%, 100% { opacity: 0.65; transform: scale(0.92); }
+        50% { opacity: 1; transform: scale(1.12); }
+      }
+      .center-star { animation: starBreathe 4.5s ease-in-out infinite; transform-origin: 600px 18px; }
+    </style>
+    <linearGradient id="divLine" x1="0" y1="18" x2="1200" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1CFF8A" stop-opacity="0" />
+      <stop offset="22%" stop-color="#1CFF8A" stop-opacity="0.35" />
+      <stop offset="46%" stop-color="#1AE0FF" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="54%" stop-color="#AD47FF" stop-opacity="0.85" />
+      <stop offset="78%" stop-color="#FF29A3" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FF29A3" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="divGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1AE0FF" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#1AE0FF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="600" cy="18" rx="90" ry="14" fill="url(#divGlow)" />
+  <line x1="40" y1="18" x2="578" y2="18" stroke="url(#divLine)" stroke-width="1.2" />
+  <line x1="622" y1="18" x2="1160" y2="18" stroke="url(#divLine)" stroke-width="1.2" />
+
+  <circle cx="566" cy="18" r="1.5" fill="#1CFF8A" opacity="0.7" />
+  <circle cx="634" cy="18" r="1.5" fill="#AD47FF" opacity="0.7" />
+
+  <g class="center-star">
+    <path d="M600 6 L602.8 15.2 L612 18 L602.8 20.8 L600 30 L597.2 20.8 L588 18 L597.2 15.2 Z" fill="#E8FFFA" />
+  </g>
+</svg>

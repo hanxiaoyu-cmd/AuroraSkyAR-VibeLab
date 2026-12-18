@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>极光之境 · AuroraSky AR — PICO 混合现实体积极光天穹</title>
+  <meta name="description" content="AuroraSky AR (极光之境) — Built on Unity 6 & PICO XR. Volumetric raymarched aurora curtains, multimodal spatial conducting, and 512-bin FFT audio resonance." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Live Interactive WebGL Volumetric Aurora Sky -->
+  <canvas id="aurora-canvas" aria-hidden="true"></canvas>
+  <div class="sky-scrim" aria-hidden="true"></div>
+
+  <!-- Floating Glass Navigation -->
+  <header class="top-nav">
+    <a href="#top" class="brand-mark">
+      <span class="brand-dot"></span>
+      <span>极光之境 · AuroraSky</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#realms" data-i18n="navRealms">四大星域</a>
+      <a href="#gallery" data-i18n="navGallery">极境掠影</a>
+      <a href="#magic" data-i18n="navMagic">空间交互</a>
+      <a href="#audio" data-i18n="navAudio">声光共鸣</a>
+      <a href="#tech" data-i18n="navTech">技术管线</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="audio-toggle" class="pill-btn" type="button" data-i18n="audioOff">极光音景 · 静音</button>
+      <button id="lang-toggle" class="pill-btn" type="button">EN / 中</button>
+      <a class="pill-btn" href="https://github.com/hanxiaoyu-cmd/AuroraSkyAR-VibeLab" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-badge">
+        <span class="brand-dot"></span>
+        <span data-i18n="heroBadge">PICO MR · UNITY 6 · VOLUMETRIC AURORA · v0.7</span>
+      </div>
+
+      <h1 class="hero-title" data-i18n="heroTitle">极 光 之 境</h1>
+      <p class="hero-subtitle-en">AURORASKY AR</p>
+      <p class="hero-desc" data-i18n="heroDesc">
+        当现实夜幕低垂，以 557.7nm 氧原子翡翠光幕与 630.0nm 稀世红冕唤醒头顶天穹。支持眼动注视、裸手绘光与 512-bin FFT 声光共鸣。
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#realms" class="btn-primary" data-i18n="heroCtaExplore">探索四大星域</a>
+        <button id="hero-burst-btn" class="btn-ghost" type="button" data-i18n="heroCtaBurst">释放地磁脉冲</button>
+      </div>
+
+      <div class="hero-hint" data-i18n="heroHint">
+        ✨ 轻触或移动光标于夜空之上，即可隔空指挥极光流动与唤醒脉冲涟漪
+      </div>
+    </section>
+
+    <!-- The Four Realms -->
+    <section id="realms" class="section container">
+      <div class="section-header reveal">
+        <span class="section-kicker" data-i18n="realmsKicker">THE FOUR REALMS</span>
+        <h2 class="section-title" data-i18n="realmsTitle">四大极光星域 · 实时天穹切换</h2>
+        <p class="section-lead" data-i18n="realmsLead">点击任意星域卡片，实时重塑当前夜空的原子光谱与物理流速参数。</p>
+      </div>
+
+      <div class="realms-grid">
+        <button class="realm-card glass-panel reveal active" type="button" data-preset="iceland" style="--card-accent:#1CFF8A;">
+          <div class="realm-aura-bar" style="background:linear-gradient(90deg,#FF29A3,#1CFF8A,#1A5CF5);"></div>
+          <h3 class="realm-name"><span>冰岛极夜</span><span class="realm-en">01</span></h3>
+          <p class="realm-sub">557.7nm 翡翠主光幕 · 粉紫活跃下缘</p>
+          <div class="realm-swatches">
+            <span class="swatch-dot" style="background:#1CFF8A;"></span>
+            <span class="swatch-dot" style="background:#FF29A3;"></span>
+            <span class="swatch-dot" style="background:#1A5CF5;"></span>
+            <span>IcelandEmerald</span>
+          </div>
+          <div class="realm-metrics">
+            <span>INT 0.90</span>
+            <span>FLOW 0.46</span>
+            <span>DENS 1.08</span>
+          </div>
+        </button>
+
+        <button class="realm-card glass-panel reveal" type="button" data-preset="substorm" style="--card-accent:#3DFF70;">
+          <div class="realm-aura-bar" style="background:linear-gradient(90deg,#FF1F75,#3DFF70,#732EFF);"></div>
+          <h3 class="realm-name"><span>极光磁暴</span><span class="realm-en">02</span></h3>
+          <p class="realm-sub">高速太阳风 · 强竖纹电光跃动</p>
+          <div class="realm-swatches">
+            <span class="swatch-dot" style="background:#3DFF70;"></span>
+            <span class="swatch-dot" style="background:#FF1F75;"></span>
+            <span class="swatch-dot" style="background:#732EFF;"></span>
+            <span>SolarSubstorm</span>
+          </div>
+          <div class="realm-metrics">
+            <span>INT 1.16</span>
+            <span>FLOW 0.88</span>
+            <span>DENS 1.30</span>
+          </div>
+        </button>
+
+        <button class="realm-card glass-panel reveal" type="button" data-preset="arctic" style="--card-accent:#1AE0FF;">
+          <div class="realm-aura-bar" style="background:linear-gradient(90deg,#AD47FF,#1AE0FF,#2E29E0);"></div>
+          <h3 class="realm-name"><span>冰川星河</span><span class="realm-en">03</span></h3>
+          <p class="realm-sub">极地冰蓝青幕 · 深空紫晶丝绸</p>
+          <div class="realm-swatches">
+            <span class="swatch-dot" style="background:#1AE0FF;"></span>
+            <span class="swatch-dot" style="background:#AD47FF;"></span>
+            <span class="swatch-dot" style="background:#2E29E0;"></span>
+            <span>ArcticViolet</span>
+          </div>
+          <div class="realm-metrics">
+            <span>INT 0.84</span>
+            <span>FLOW 0.40</span>
+            <span>DENS 1.00</span>
+          </div>
+        </button>
+
+        <button class="realm-card glass-panel reveal" type="button" data-preset="crimson" style="--card-accent:#FF3857;">
+          <div class="realm-aura-bar" style="background:linear-gradient(90deg,#29FF9E,#FF3857,#9E1442);"></div>
+          <h3 class="realm-name"><span>绯红苍穹</span><span class="realm-en">04</span></h3>
+          <p class="realm-sub">630.0nm 稀世红冕 · 玫瑰金绿辉</p>
+          <div class="realm-swatches">
+            <span class="swatch-dot" style="background:#FF3857;"></span>
+            <span class="swatch-dot" style="background:#29FF9E;"></span>
+            <span class="swatch-dot" style="background:#9E1442;"></span>
+            <span>CrimsonCorona</span>
+          </div>
+          <div class="realm-metrics">
+            <span>INT 0.96</span>
+            <span>FLOW 0.56</span>
+            <span>DENS 1.14</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Visual Gallery -->
+    <section id="gallery" class="section container">
+      <div class="section-header reveal">
+        <span class="section-kicker" data-i18n="galleryKicker">4K VERIFICATION GALLERY</span>
+        <h2 class="section-title" data-i18n="galleryTitle">极境掠影 · 实机渲染画廊</h2>
+        <p class="section-lead" data-i18n="galleryLead">来自 Unity 6 URP 管线的 4K 离屏验证画面，点击任意画幅进入沉浸灯箱。</p>
+      </div>
+
+      <div class="gallery-grid">
+        <button class="gallery-item glass-panel wide reveal" type="button"
+          data-lightbox-src="./assets/previews/glass_ui_closeup.jpg"
+          data-lightbox-caption="空间弧面玻璃控制坞 (SpatialGlassPanel.shader) 与「冰岛极夜」主光幕">
+          <img src="./assets/previews/glass_ui_closeup.jpg" alt="Spatial Glass Dock Closeup" loading="lazy" />
+          <div class="gallery-caption">
+            <h4>空间弧面玻璃控制坞 · Spatial Glass Dock</h4>
+            <p>自研弧面磨砂玻璃 UI 与四象限实时迷你极光预览窗</p>
+          </div>
+        </button>
+
+        <button class="gallery-item glass-panel tall reveal" type="button"
+          data-lightbox-src="./assets/previews/iceland_horizon.jpg"
+          data-lightbox-caption="冰岛极夜 · 557.7nm 翡翠主光幕与天际山峦剪影">
+          <img src="./assets/previews/iceland_horizon.jpg" alt="Iceland Emerald Horizon" loading="lazy" />
+          <div class="gallery-caption">
+            <h4>冰岛极夜 · Iceland Emerald</h4>
+            <p>低空翡翠与粉紫活跃下缘交织</p>
+          </div>
+        </button>
+
+        <button class="gallery-item glass-panel third reveal" type="button"
+          data-lightbox-src="./assets/previews/substorm_corona.jpg"
+          data-lightbox-caption="极光磁暴 · 高速太阳风驱动的强竖纹电光跃动">
+          <img src="./assets/previews/substorm_corona.jpg" alt="Solar Substorm Corona" loading="lazy" />
+          <div class="gallery-caption">
+            <h4>极光磁暴 · Solar Substorm</h4>
+            <p>22 秒周期地磁亚暴电光纤维</p>
+          </div>
+        </button>
+
+        <button class="gallery-item glass-panel third reveal" type="button"
+          data-lightbox-src="./assets/previews/arctic_violet_ui.jpg"
+          data-lightbox-caption="冰川星河 · 极地冰蓝青幕与深空紫晶丝绸">
+          <img src="./assets/previews/arctic_violet_ui.jpg" alt="Arctic Violet and Space Dock" loading="lazy" />
+          <div class="gallery-caption">
+            <h4>冰川星河 · Arctic Violet</h4>
+            <p>冰蓝青幕悬垂于空间控制台之上</p>
+          </div>
+        </button>
+
+        <button class="gallery-item glass-panel third reveal" type="button"
+          data-lightbox-src="./assets/previews/crimson_daytime.jpg"
+          data-lightbox-caption="绯红苍穹 · 630.0nm 稀世红冕日间对比幕自适应效果">
+          <img src="./assets/previews/crimson_daytime.jpg" alt="Crimson Corona Daytime Veil" loading="lazy" />
+          <div class="gallery-caption">
+            <h4>绯红苍穹 · 全天候对比幕</h4>
+            <p>自动昼夜对比幕增强，日间天际依然清晰</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Spatial Interaction -->
+    <section id="magic" class="section container">
+      <div class="section-header reveal">
+        <span class="section-kicker" data-i18n="magicKicker">SPATIAL CONDUCTING</span>
+        <h2 class="section-title" data-i18n="magicTitle">隔空指挥 · 多模态天穹交响</h2>
+        <p class="section-lead" data-i18n="magicLead">无需复杂菜单，以最符合直觉的目光与手势直接与极光对话。</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card glass-panel reveal">
+          <div class="feature-icon">👁️</div>
+          <h3>眼动注视与轻捏 · Eye Gaze</h3>
+          <p>透过 EyeGazeReticle 星光准星锁定天穹某处，轻捏手指即刻在该方向绽放地磁脉冲涟漪。</p>
+          <span class="feature-tag">AuroraEyeGazeRayDriver.cs</span>
+        </article>
+
+        <article class="feature-card glass-panel reveal">
+          <div class="feature-icon">✋</div>
+          <h3>裸手绘光拖尾 · Air Conducting</h3>
+          <p>伸手指向夜空，4 节点空间轨迹拖尾 (_InteractTrail0..3) 牵引极光丝绸随指尖柔顺流转。</p>
+          <span class="feature-tag">AuroraHandRayDriver.cs</span>
+        </article>
+
+        <article class="feature-card glass-panel reveal">
+          <div class="feature-icon">🌬️</div>
+          <h3>横挥换幕 · Horizontal Swipe</h3>
+          <p>单手在空中轻快横挥，即可在四大极光星域之间无缝渐隐流转，无需呼出任何 UI。</p>
+          <span class="feature-tag">HandSwipeTracker</span>
+        </article>
+
+        <article class="feature-card glass-panel reveal">
+          <div class="feature-icon">🌀</div>
+          <h3>双手塑形旋涡 · Two-Hand Sculpt</h3>
+          <p>双手张开扩大极光卵环半径，双手合拢卷起深空旋涡扭转与折叠光波。</p>
+          <span class="feature-tag">_HandSculptShape</span>
+        </article>
+
+        <article class="feature-card glass-panel reveal">
+          <div class="feature-icon">✨</div>
+          <h3>双手托举极光波 · Upward Surge</h3>
+          <p>双手同步向上轻举，掀起横贯天际的色彩偏移极光浪潮，并伴随风铃清音。</p>
+          <span class="feature-tag">_HandColorShift &amp; _HandLiftWave</span>
+        </article>
+
+        <article class="feature-card glass-panel reveal">
+          <div class="feature-icon">🎮</div>
+          <h3>手柄射线与触觉 · Controller Ray</h3>
+          <p>扳机射向夜空触发能量脉冲并回传 0.35 触觉震动，Menu / Y / B 一键收起空间控制坞。</p>
+          <span class="feature-tag">AuroraControllerRayDriver.cs</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Audio & Sky Recognition -->
+    <section id="audio" class="section container">
+      <div class="section-header reveal">
+        <span class="section-kicker" data-i18n="audioKicker">AUDIO &amp; SKY INTELLIGENCE</span>
+        <h2 class="section-title" data-i18n="audioTitle">声光共鸣 × 三重空间感知</h2>
+        <p class="section-lead" data-i18n="audioLead">512-bin Blackman-Harris FFT 实时谱分析结合头显多传感器融合，让极光随音乐与真实天际共同呼吸。</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="audio-card glass-panel reveal">
+          <h3 style="margin:0 0 6px;">512-Bin FFT 实时声光驱动</h3>
+          <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">
+            当前音景：<strong id="active-track-label" style="color:var(--aurora-core);">极夜微光 · Iceland Ambient</strong>
+          </p>
+
+          <div class="eq-bars" aria-label="12-Band Logarithmic EQ Visualizer">
+            <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+            <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+            <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+          </div>
+
+          <div class="track-pills">
+            <div class="track-pill">极光脉冲<span>112 BPM · 律动电子</span></div>
+            <div class="track-pill">北欧星夜<span>96 BPM · 治愈钢琴</span></div>
+            <div class="track-pill">冰原电波<span>118 BPM · 极地合成器</span></div>
+            <div class="track-pill">极地漫游<span>86 BPM · 温暖 Lo-Fi + 本地加载</span></div>
+          </div>
+        </div>
+
+        <div class="sky-card glass-panel reveal">
+          <h3 style="margin:0 0 6px;">智慧天空感知 · SkyRecognitionController</h3>
+          <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">
+            头显仰角、天花板侦测、环境深度与相机语义分割多维协同：
+          </p>
+
+          <div class="mode-list">
+            <div class="mode-row">
+              <strong>室外自动 · AutoOutdoor</strong>
+              <small>确认室内天花板时静默休眠；步入户外仰望 -8°~+8° 即刻点亮极光穹顶。</small>
+            </div>
+            <div class="mode-row">
+              <strong>室内演示 · IndoorPreview</strong>
+              <small>自适应抬升地平线与光环包络，在室内空间中直接欣赏完整极夜。</small>
+            </div>
+            <div class="mode-row">
+              <strong>全天候 AR · AlwaysOnAR</strong>
+              <small>激活实时环境深度遮挡 (_UseEnvDepthOcclusion)，让极光隐入建筑轮廓之后。</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture & Quick Start -->
+    <section id="tech" class="section container">
+      <div class="section-header reveal">
+        <span class="section-kicker" data-i18n="techKicker">RUNTIME PIPELINE</span>
+        <h2 class="section-title" data-i18n="techTitle">PICO 4K 混合现实工程架构</h2>
+        <p class="section-lead" data-i18n="techLead">为一体机 90Hz 流畅体验打造的自适应光线步进与自动化构建管线。</p>
+      </div>
+
+      <div class="specs-grid">
+        <div class="spec-box glass-panel reveal">
+          <div class="spec-val">1.25×</div>
+          <div class="spec-label">PICO 4K 超采样分辨率与 QualitySharpening 自适应锐化</div>
+        </div>
+        <div class="spec-box glass-panel reveal">
+          <div class="spec-val">14–24</div>
+          <div class="spec-label">体积极光动态光线步进（&lt;78 FPS 自动微调，&ge;86 FPS 恢复）</div>
+        </div>
+        <div class="spec-box glass-panel reveal">
+          <div class="spec-val">22 s</div>
+          <div class="spec-label">自然地磁亚暴呼吸周期，伴随经纬漂移电光波纹</div>
+        </div>
+        <div class="spec-box glass-panel reveal">
+          <div class="spec-val">Unity 6</div>
+          <div class="spec-label">6000.3.14f1 · URP 17.4.0 · PICO XR SDK &amp; XRI 3.4.1</div>
+        </div>
+      </div>
+
+      <div class="pipeline-box glass-panel reveal">
+        <div>
+          <h3 style="margin:0 0 4px;">AuroraAR 一键自动化流水线</h3>
+          <p style="margin:0;color:var(--text-secondary);font-size:0.88rem;">
+            通过 <code>AuroraProjectBuilder.cs</code> 在 Unity 菜单中一键构建场景、渲染 4K 校验图与打包 APK：
+          </p>
+        </div>
+        <div class="pipeline-steps">
+          <span class="code-chip">1. Build Scene and Assets</span>
+          <span class="code-chip">2. Render Verification Previews</span>
+          <span class="code-chip">3. Build Android APK</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>极光之境 · AuroraSky AR (v0.7) · <code>com.auroraar.picosky</code> · <a href="https://github.com/hanxiaoyu-cmd/AuroraSkyAR-VibeLab" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">GitHub Repository</a></p>
+    <p>May the Northern Lights find you, wherever you look up. · 愿每一次仰望，皆有极光落入眼眸。</p>
+  </footer>
+
+  <!-- Floating Curved Spatial Glass Control Dock -->
+  <aside class="spatial-dock-wrap" aria-label="Spatial Aurora Control Dock">
+    <div id="spatial-dock" class="spatial-dock">
+      <div class="dock-header">
+        <div class="dock-status">
+          <span class="brand-dot"></span>
+          <span data-i18n="dockTitle">极光之境</span>
+          <small data-i18n="dockStateLive">星穹共鸣中</small>
+        </div>
+        <div class="dock-head-btns">
+          <button id="dock-burst-btn" class="dock-mini-btn" type="button" data-i18n="dockBurst">脉冲</button>
+          <button id="dock-collapse-btn" class="dock-mini-btn" type="button" data-i18n="dockCollapse">收起</button>
+        </div>
+      </div>
+
+      <div class="dock-presets">
+        <button class="dock-preset-btn active" type="button" data-preset="iceland">
+          <span class="mini-bar" style="background:linear-gradient(135deg,#FF29A3,#1CFF8A,#1A5CF5);"></span>
+          冰岛极夜
+        </button>
+        <button class="dock-preset-btn" type="button" data-preset="substorm">
+          <span class="mini-bar" style="background:linear-gradient(135deg,#FF1F75,#3DFF70,#732EFF);"></span>
+          极光磁暴
+        </button>
+        <button class="dock-preset-btn" type="button" data-preset="arctic">
+          <span class="mini-bar" style="background:linear-gradient(135deg,#AD47FF,#1AE0FF,#2E29E0);"></span>
+          冰川星河
+        </button>
+        <button class="dock-preset-btn" type="button" data-preset="crimson">
+          <span class="mini-bar" style="background:linear-gradient(135deg,#29FF9E,#FF3857,#9E1442);"></span>
+          绯红苍穹
+        </button>
+      </div>
+
+      <label class="dock-slider-row">
+        <span data-i18n="dockBrightness">亮度</span>
+        <input id="dock-intensity" type="range" min="40" max="160" value="100" />
+        <span id="dock-intensity-val" style="text-align:right;">100%</span>
+      </label>
+
+      <label class="dock-slider-row">
+        <span data-i18n="dockFlow">流速</span>
+        <input id="dock-flow" type="range" min="30" max="200" value="100" />
+        <span id="dock-flow-val" style="text-align:right;">100%</span>
+      </label>
+    </div>
+
+    <button id="dock-collapsed-pill" class="dock-collapsed-pill" type="button">
+      <span class="brand-dot"></span>
+      <span data-i18n="dockExpand">展开控制台</span>
+    </button>
+  </aside>
+
+  <!-- Image Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Preview Image Lightbox">
+    <div class="lightbox-inner">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">✕</button>
+      <img id="lightbox-img" src="" alt="Preview" />
+      <p id="lightbox-caption" class="lightbox-meta"></p>
+    </div>
+  </div>
+
+  <script src="./aurora-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
