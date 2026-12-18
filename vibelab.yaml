@@ -1,0 +1,52 @@
+app:
+  id: "7720670248260894783"
+  name: "极光"
+  slogan: "抬眸仰望苍穹，在混合现实中邂逅可互动的北欧极夜流光与深空星野"
+  description: |-
+    【PICO Space Program 参赛作品】只需抬眸仰望天空，混合现实中的真实苍穹便化作浩瀚深邃的北欧极夜星野，柔润绵长的高轨极光帘幕在星辰间缓缓舒展。无论身处室内休息还是户外夜空下，都能沉浸感受远在天际又近在眼前的静谧光影与治愈声景。
+
+    ### 核心能力
+    - **高轨体渲染极光与深空星海**：多层次渲染呈现细腻自然的极光帘幕、闪烁星辰、银河星带与羽化地平线融合。
+    - **四款极光预设与渐变音景**：内置冰岛极夜、极光磁暴、冰川星河、绯红苍穹四种氛围，切换时配以北欧治愈系空间音频柔和过渡。
+    - **环绕羽化单聚焦空间面板**：半透明弧形圆环面板柔和羽化悬浮，一次专注呈现当前极光预览并支持快捷调节亮度与音量。
+    - **自然交互与空间模式**：支持眼动注视、裸手追踪及手柄操控；支持室外自动仰望唤醒、室内演示与全天候三种模式。
+
+    ### 操作方式
+    - 眼动、捏合、手势射线或手柄可点击环绕面板按钮切换模式、预设或触发流光；
+    - 单手左右隔空挥手切换极光预设；双手向上挥动可触发能量波纹并与高空极光实时进行形态与色彩交互。
+
+    ### 适用场景
+    - 居家放松冥想、睡前氛围陪伴、自然沉浸体验及户外仰望夜空观测。
+  tags:
+    - vibelab_server_vibe_app_tag_media_entertainment
+  category: "application"
+  icon: "assets/icon.jpg"
+  landscape: "assets/landscape.jpg"
+  detail_images:
+    - "assets/detail-1.jpg"
+    - "assets/detail-2.jpg"
+    - "assets/detail-3.jpg"
+    - "assets/detail-4.jpg"
+    - "assets/detail-5.jpg"
+  videos: []
+
+version:
+  name: "v0.7"
+  notes: |-
+    - 优化高轨极光与深空星野渲染细节，呈现更自然的立体帷幕、分层星辰与柔和羽化夜空边界。
+    - 升级为环绕羽化单聚焦空间控制面板，支持切换模式、预设、亮度与音乐音量。
+    - 新增单手左右挥手切换预设与双手上扬色彩及形态交互，并兼容眼动注视、裸手与手柄操控。
+    - 降低默认空间音频音量并保持四款预设间柔和渐变过渡，集成 3D/SDF 分层应用图标。
+
+build:
+  repo_url: "https://github.com/hanxiaoyu-cmd/AuroraSkyAR-VibeLab"
+  repo_visibility: "public"
+  tech_stack: "unity"
+  ai_tool: "Antigravity"
+  ai_model: "Gemini"
+  features:
+    - hand_tracking
+    - eye_tracking
+    - mixed_reality
+    - controller_support
+  teammates: []
